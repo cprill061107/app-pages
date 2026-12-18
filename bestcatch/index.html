@@ -1,12 +1,283 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BestCatch</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kingfish: fishing log for you and your crew</title>
+<meta name="description" content="Kingfish is a fishing log for you and your crew: measure fish from a photo, post personal bests and climb a board for every species. Your spots stay private.">
+<link rel="icon" href="img/icon-64.png"><link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="Kingfish"><meta property="og:image" content="img/icon-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#EAF2FB;background:#061633}
-h1{font-size:30px;line-height:1.2}h2{font-size:19px;margin-top:28px}a{color:#7CC4FF}
-@media (prefers-color-scheme:light){body{color:#0B1A2E;background:#F3F7FB}a{color:#1F6FB8}}
-</style></head><body>
-<h1>BestCatch</h1>
-<p>Log every catch, measure fish from a photo, and see who's on top with your friends and crew. Your spots stay yours.</p>
-<p><a href="./">BestCatch</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></p>
-</body></html>
+:root{color-scheme:dark;--bg:#06101c;--deep:#0a1828;--tile:#10243a;--tile2:#142c46;--line:rgba(190,215,255,.12);--ink:#eef4fb;--soft:#a9bbd0;--blue:#6fa8f0;--gold:#f6c453;--goldink:#2a1d00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.5px}
+h2{font-size:clamp(34px,4.6vw,52px)}
+h3{font-size:26px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--goldink)}
+.btn.blue{background:var(--blue);color:#06101c}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,.navbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.draft{background:#1b2a3d;color:var(--soft);font-size:13px;text-align:center;padding:6px 12px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(6,16,28,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px "Barlow Condensed",sans-serif;text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--soft)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(92vh,860px);display:flex;align-items:center}
+.hero>video,.hero>.shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{background:linear-gradient(90deg,rgba(6,16,28,.94) 0%,rgba(6,16,28,.7) 45%,rgba(6,16,28,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px;width:100%}
+.hero p.lead{font-size:19px;color:#cfdbe8;max-width:34em;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 20px;border-radius:14px;background:#000;border:1px solid rgba(255,255,255,.35);text-decoration:none;line-height:1.15}
+.store small{font-size:12px;color:var(--soft)}.store b{font:600 19px Inter,sans-serif}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:var(--soft)}
+.facts span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:8px;vertical-align:2px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .shade{background:linear-gradient(180deg,rgba(6,16,28,.55),rgba(6,16,28,.92) 60%,var(--bg))}}
+/* phone */
+.phone{width:min(300px,78vw);aspect-ratio:390/844;margin:0 auto;border-radius:44px;padding:9px;background:#0b0f14;box-shadow:0 0 0 1px #2b3644,0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(111,168,240,.15)}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;background:var(--deep)}
+.phone.sm{width:min(230px,62vw);border-radius:36px;padding:7px}.phone.sm img,.phone.sm video{border-radius:30px}
+/* sections */
+section{padding:96px 0}
+.head{max-width:720px;margin-bottom:44px}
+.head p{font-size:18px;color:var(--soft);margin-top:14px}
+/* world */
+.world .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center;margin-bottom:48px}
+.places{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.place{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/16;background:var(--tile);border:1px solid var(--line)}
+.place video{width:100%;height:100%;object-fit:cover}
+.place div{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(4,10,18,.9))}
+.place b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.place span{font-size:13px;color:var(--soft)}
+.world ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px;color:#cfdbe8}
+.world li{padding-left:22px;position:relative}
+.world li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--blue)}
+@media(max-width:940px){.world .top{grid-template-columns:minmax(0,1fr)}.places{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.place{scroll-snap-align:start}}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.feat{grid-column:span 2;background:linear-gradient(180deg,var(--tile2),var(--tile));border:1px solid var(--line);border-radius:26px;padding:26px 26px 0;display:flex;flex-direction:column;overflow:hidden}
+.feat.wide{grid-column:span 3}
+.feat p{color:var(--soft);margin:10px 0 22px}
+.feat .shot{margin-top:auto;height:300px;overflow:hidden;border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0}
+.feat .shot img{width:100%;object-fit:cover;object-position:top}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(246,196,83,.15);color:var(--gold);margin-bottom:12px}
+.tag.free{background:rgba(111,168,240,.15);color:var(--blue)}
+@media(max-width:940px){.feat,.feat.wide{grid-column:span 3}}
+@media(max-width:620px){.feats{grid-template-columns:minmax(0,1fr)}.feat,.feat.wide{grid-column:auto}}
+/* gallery */
+.gal{background:var(--deep);border-block:1px solid var(--line)}
+.gtop{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.navbtns{display:flex;gap:10px}
+.navbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--tile);color:var(--ink);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;max-width:1280px;margin:0 auto;scrollbar-width:thin}
+.strip figure{flex:none;margin:0;scroll-snap-align:center;text-align:center}
+.strip figcaption{margin-top:14px;font-size:14px;color:var(--soft)}
+/* pricing */
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.card{background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:32px}
+.card.pro{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 100% 0%,rgba(111,168,240,.25),transparent 60%),linear-gradient(180deg,#16304d,#0f2338);border:1px solid rgba(246,196,83,.45)}
+.card ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.card li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.card li svg{width:20px;height:20px;margin-top:2px}
+.card li small{display:block;color:var(--soft);font-size:14px}
+.opts{display:grid;gap:12px;margin:26px 0 20px}
+.opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:rgba(4,10,18,.35);cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+.opt.on{border-color:var(--gold)}
+.opt .price{margin-left:auto;text-align:right}
+.opt .price .num{font-size:32px}
+.opt .price small{display:block;font-size:13px;color:var(--soft)}
+.save{font-size:12px;font-weight:600;background:var(--gold);color:var(--goldink);border-radius:999px;padding:2px 8px;margin-left:6px}
+.fine{font-size:13px;color:var(--soft);margin-top:14px;text-align:center}
+.card.pro .btn{width:100%}
+@media(max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
+/* signup */
+.join{position:relative;overflow:hidden;padding:120px 0}
+.join video,.join .shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.join .shade{background:linear-gradient(180deg,var(--bg),rgba(6,16,28,.55) 40%,rgba(6,16,28,.85))}
+.join .wrap{position:relative;text-align:center;max-width:720px}
+.join p{font-size:18px;color:#cfdbe8;margin:16px auto 30px}
+form{display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap}
+form input{flex:1 1 240px;min-height:52px;border-radius:999px;border:1px solid var(--line);background:rgba(4,10,18,.7);color:var(--ink);padding:0 20px;font:16px Inter,sans-serif}
+form .btn{flex:0 0 auto;min-height:52px}
+#msg{min-height:24px;margin-top:14px;font-size:15px;color:var(--gold)}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+details{background:var(--tile);border:1px solid var(--line);border-radius:20px;padding:18px 22px}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{color:var(--soft);margin-top:10px}
+@media(max-width:720px){.faq{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+footer .logo{font-size:22px;color:var(--ink);margin-right:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Kingfish home"><img src="img/icon-64.png" alt="" width="30" height="30" style="border-radius:8px">Kingfish</a>
+  <div class="links"><a href="#world">The lake</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#pro">Pro</a><a href="#faq">FAQ</a></div>
+  <a class="btn gold" href="#join">Get the app</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline poster="img/me-cabin.jpg" data-bg><source src="vid/me-cabin.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+  <div class="wrap">
+    <div>
+      <h1>Log every fish.<br>See who's got the biggest.</h1>
+      <p class="lead">Kingfish is a fishing log for you and your crew. Measure a catch from a photo, post your personal bests, and climb a board for every species you and your friends chase.</p>
+      <div class="cta">
+        <a class="store" href="#join"><small>Coming soon on the</small><b>App Store</b></a>
+        <a class="btn ghost" href="#features">See what it does</a>
+      </div>
+      <div class="facts"><span>Free to log and compete</span><span>Your spots stay private</span><span>iPhone</span></div>
+    </div>
+    <div class="phone"><img src="img/01-feed.webp" alt="Kingfish Feed screen"></div>
+  </div>
+</header>
+
+<section class="world" id="world"><div class="wrap">
+  <div class="top"><div>
+    <h2>One lake at night. Every tab is a place on it.</h2>
+    <p class="soft" style="font-size:18px;margin-top:14px">Tap a tab and the camera moves across the water to get there, like this dive from the surface down to the board.</p>
+    <ul>
+      <li>Feed floats on the moonlit surface.</li>
+      <li>Board dives under it, into the reef.</li>
+      <li>Gear and Log sit on the weigh-in dock, Groups at the campfire, Me in the trophy cabin.</li>
+    </ul>
+  </div>
+  <div class="phone sm"><video autoplay muted loop playsinline poster="img/home-surface.jpg"><source src="vid/feed-to-board.mp4" type="video/mp4"></video></div>
+  </div>
+  <div class="places" id="places"></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="head"><h2>Everything a fishing crew argues about, settled.</h2><p>Logging, friends, groups and boards are free. Pro adds the tools for anglers who want more out of every trip.</p></div>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section class="gal" id="screens">
+  <div class="wrap gtop"><div><h2>Take a look around</h2><p class="soft" style="margin-top:10px">Real screens from the current build.</p></div>
+    <div class="navbtns"><button class="navbtn" id="prev" aria-label="Previous screen">&#8592;</button><button class="navbtn" id="next" aria-label="Next screen">&#8594;</button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="App screenshots"></div>
+</section>
+
+<section id="pro"><div class="wrap">
+  <div class="head"><h2>Free to fish. Pro when you want more.</h2><p>Billed only through Apple, with the price shown up front. Cancel anytime in Settings.</p></div>
+  <div class="plans">
+    <div class="card">
+      <h3>Free, for good</h3>
+      <ul id="freeList"></ul>
+    </div>
+    <div class="card pro">
+      <span class="tag">Kingfish Pro</span>
+      <h3>Unlimited measuring, your spot map, stats, trophy cards and trip planner</h3>
+      <ul id="proList"></ul>
+      <div class="opts" role="radiogroup" aria-label="Plan">
+        <label class="opt on"><input type="radio" name="plan" checked><span><b>Yearly</b><span class="save">Save 50%</span><br><small class="soft">7 days free, then $2.49 a month</small></span><span class="price"><span class="num">$29.99</span><small>per year</small></span></label>
+        <label class="opt"><input type="radio" name="plan"><span><b>Monthly</b><br><small class="soft">No free trial</small></span><span class="price"><span class="num">$4.99</span><small>per month</small></span></label>
+      </div>
+      <a class="btn gold" href="#join" id="trialBtn">Start a 7-day free trial in the app</a>
+      <p class="fine" id="planFine">Free today, reminder on day 5, billed on day 7.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="join" id="join">
+  <video autoplay muted loop playsinline poster="img/groups-campfire.jpg" data-bg><source src="vid/groups-campfire.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+  <div class="wrap">
+    <h2>Pull up a chair.</h2>
+    <p>Kingfish is free on iPhone. Log your first catch tonight.</p>
+    <a class="store" href="#" id="storeLink" style="margin:0 auto"><small>Coming soon on the</small><b>App Store</b></a>
+  </div>
+</section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><h2>Questions</h2></div>
+  <div class="faq" id="faqs"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="logo">Kingfish</span>
+  <a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+  <span>Made for iPhone. &copy; 2026 Colton Prill</span>
+</div></footer>
+
+<script>
+{
+const places=[["Feed","the surface","home-surface"],["Board","the reef","feed-reef"],["Gear and Log","the dock","board-dock"],["Groups","the campfire","groups-campfire"],["Me","the cabin","me-cabin"]];
+document.getElementById('places').innerHTML=places.map(([t,s,f])=>`<div class="place"><video muted loop playsinline preload="none" poster="img/${f}.jpg" data-lazy><source src="vid/${f}.mp4" type="video/mp4"></video><div><b>${t}</b><span>${s}</span></div></div>`).join('');
+
+const feats=[
+ ["wide","free","Measure it, shelve it","Tap the nose and the tail, then a card, a bill, a can or a ruler beside the fish, and you get the length and how sure it is. Or just type it. Every personal best lands on your trophy shelf.","04-me-trophy-shelf"],
+ ["wide","free","Beat your friends","Every species gets its own podium. Pick a fish, see exactly how far behind first you are, and get the length you need to pass them.","02-board"],
+ ["","free","Groups with a board","A chat for your Saturday crew or the coast trip, with catch cards, personal-best alerts and a leaderboard of its own.","03-groups"],
+ ["","pro","Spots stay yours","Your pins fill in from the photo and stay private. Share one with a single friend, your crew, or no one at all.","06-spots"],
+ ["","free","Your gear locker","List your rods, reels, lures and line. Each catch records what landed it, and Pro plans a trip's loadout for you.","07-gear-plan-trip"]
+];
+document.getElementById('feats').innerHTML=feats.map(([w,t,h,p,i])=>`<div class="feat ${w}"><span class="tag ${t=='free'?'free':''}">${t=='free'?'Free':'Pro'}</span><h3>${h}</h3><p>${p}</p><div class="shot"><img loading="lazy" src="img/${i}.webp" alt="${h} screen"></div></div>`).join('');
+
+const shots=[["01-feed","Friends' new personal bests"],["02-board","A podium for every species"],["03-groups","Groups for every crew"],["04-me-trophy-shelf","Your trophy shelf"],["05-trophy-room","Your trophy room"],["06-spots","What worked at each spot"],["07-gear-plan-trip","Gear and trip planning"],["subscription-review-paywall","Pro, priced up front"]];
+document.getElementById('strip').innerHTML=shots.map(([f,c])=>`<figure><div class="phone sm"><img loading="lazy" src="img/${f}.webp" alt="${c}"></div><figcaption>${c}</figcaption></figure>`).join('');
+
+const ck='<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="COL" fill-opacity=".18"/><path d="M6 10.5l2.6 2.5L14 7.5" stroke="COL" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const li=(c,[a,b])=>`<li>${ck.replaceAll('COL',c)}<span>${a}${b?`<small>${b}</small>`:''}</span></li>`;
+document.getElementById('freeList').innerHTML=[["Log every catch","Photos, species, length, weight, spot and gear"],["Friends and personal-best alerts"],["Groups, chat and group boards"],["A board for every species"],["Bite outlook for today and tomorrow"],["Gear locker"],["3 photo measurements a month","Typing a length is always free"]].map(x=>li('#6fa8f0',x)).join('');
+document.getElementById('proList').innerHTML=[["Unlimited photo measuring"],["Your private spot map","Every pin, what bit there and when"],["Stats and best times","Best hours, moon phases and lures, by species"],["Trophy cards","A clean card of your PB to post anywhere"],["Trip planner","The right loadout and best times for any water"]].map(x=>li('#f6c453',x)).join('');
+
+const opts=[...document.querySelectorAll('.opt')];
+opts.forEach((o,i)=>o.querySelector('input').addEventListener('change',()=>{
+  opts.forEach(x=>x.classList.toggle('on',x===o));
+  document.getElementById('trialBtn').textContent=i?'Go Pro monthly in the app':'Start a 7-day free trial in the app';
+  document.getElementById('planFine').textContent=i?'$4.99 a month. Cancel anytime in Settings.':'Free today, reminder on day 5, billed on day 7.';
+}));
+
+const faqs=[
+ ["Is Kingfish free?","Yes. Logging, friends, groups, chat, boards, the bite outlook and the gear locker are free. Pro adds unlimited photo measuring, the spot map, stats and trophy cards."],
+ ["Who can see my spots?","Only you, unless you choose otherwise. Each pin can be just yours, shared with picked friends, your friends, or public. Shared spots show the pin and its name, nothing else."],
+ ["How does photo measuring work?","Lay something of known size next to the fish, like a card, a bill, a can or a ruler. Tap the nose, the tail and the object, and Kingfish works out the length and shows how confident it is."],
+ ["How does the free trial work?","The yearly plan starts with 7 free days. You get a reminder on day 5 and you're billed on day 7. Cancel anytime in your iPhone's Settings, billed only through Apple."],
+ ["Which fish can I log?","Freshwater and saltwater species, from bluegill and largemouth to redfish and snook. You can also type any spot name, so any water works."],
+ ["How do I get help or delete my data?","Email cprill061107@gmail.com, see the support page, or delete everything in the app: Me, Settings, Delete my data."]
+];
+document.getElementById('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const strip=document.getElementById('strip');
+const step=d=>{const f=strip.querySelector('figure');strip.scrollBy({left:d*(f.offsetWidth+22),behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+strip.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();step(1)}if(e.key=='ArrowLeft'){e.preventDefault();step(-1)}});
+
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('video')];
+if(still){vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
+else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.2});
+  vids.forEach(v=>io.observe(v));
+}
+}
+</script>
+</body>
+</html>
