@@ -7,14 +7,14 @@ h1{font-size:30px;line-height:1.2}h2{font-size:19px;margin-top:28px}a{color:#7CC
 @media (prefers-color-scheme:light){body{color:#0B1A2E;background:#F3F7FB}a{color:#1F6FB8}}
 </style></head><body>
 <h1>Kingfish Privacy Policy</h1>
-<p>Last updated: 2026-12-15. Contact: <a href="mailto:cprill061107@gmail.com">cprill061107@gmail.com</a></p>
+<p>Last updated: 2026-12-18. Contact: <a href="mailto:cprill061107@gmail.com">cprill061107@gmail.com</a></p>
 <p>Kingfish is a fishing log: you record your catches, measure fish from a photo, and compare personal bests with friends and small groups. Your spots stay private unless you choose to share one.</p>
 <h2>What we collect</h2>
 <ul>
 <li><strong>Anonymous account ID.</strong> Kingfish creates an anonymous account on first launch. No email, phone number or password is collected.</li>
 <li><strong>Display name</strong> you choose, and a friend code. Friends and members of groups you join see your name.</li>
 <li><strong>Catches:</strong> species, length, weight, photos, measurement marks, date and time, gear and technique, notes, whether you released the fish, and where you caught it.</li>
-<li><strong>Location.</strong> Only while you use the app and only if you allow it, to save where a catch happened. Kingfish also reads the time and place stored in a photo you pick, to fill in the catch. Catch locations and notes are never shown to anyone but you.</li>
+<li><strong>Location.</strong> Only while you use the app and only if you allow it, to save where a catch happened. Kingfish also reads the time and place stored in a photo you pick, to fill in the catch. Catch locations and notes are never shown to anyone but you. If you allow location, Kingfish also uses your rough area (rounded to about 10 km) to match the in-app sky and weather to yours; that rounded position is sent to Open-Meteo for the forecast and is not stored by us.</li>
 <li><strong>Shared spots.</strong> If you choose to share a pinned spot, its name and map position are shared with the people you pick, all your friends, or everyone, as you choose. Your catches and notes are never shared with it.</li>
 <li><strong>Gear locker</strong> items you add.</li>
 <li><strong>Friends, groups and messages:</strong> who you are friends with, groups you create or join, messages and catch cards you post in them, and reactions you leave.</li>
@@ -33,6 +33,7 @@ h1{font-size:30px;line-height:1.2}h2{font-size:19px;margin-top:28px}a{color:#7CC
 <ul>
 <li><strong>Supabase</strong> stores the database and a private photo bucket. Photos are shown to friends and group members through short-lived signed links.</li>
 <li><strong>RevenueCat</strong> manages Kingfish Pro subscriptions (it receives your anonymous account ID and purchase status).</li>
+<li><strong>Open-Meteo</strong> returns the current weather for a rounded position (about 10 km). No account ID or catch data is sent.</li>
 <li><strong>Apple</strong> provides maps and turns a location into a place name on your phone (Apple Maps).</li>
 </ul>
 <p>They process data only to run these features.</p>
