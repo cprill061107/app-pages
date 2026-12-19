@@ -4,24 +4,27 @@
 <style>body{font:16px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:28px}h2{font-size:19px;margin-top:28px}a{color:#4F46E5}@media(prefers-color-scheme:dark){body{background:#0b0b10;color:#eee}a{color:#a5a3ff}}</style>
 </head><body>
 <h1>Syllabus Privacy Policy</h1>
-<p>Last updated: 2026-12-13. Contact: cprill061107@gmail.com</p>
+<p>Last updated: 2026-12-18. Contact: cprill061107@gmail.com</p>
 <p>Syllabus turns course syllabi into a deadline calendar, a study plan and practice quizzes.</p>
 <h2>What we collect</h2>
 <ul>
-<li><strong>Anonymous account.</strong> On first launch the app creates an anonymous account. We store a random user ID and a sign-in token on your device. No name, email, phone number or password is collected.</li>
+<li><strong>Anonymous account.</strong> On first launch the app creates an anonymous account. We store a random user ID and a sign-in token on your device. No name, email, phone number or password is collected unless you choose Sign in with Apple.</li>
+<li><strong>Sign in with Apple (optional).</strong> If you choose it, Apple gives us a stable account ID and, if you allow it, your name and email (which can be an Apple private relay address). We use them only to sign you in and restore your planner on a new phone. Deleting your account also revokes Syllabus's access to your Apple ID.</li>
+<li><strong>Name on your planner.</strong> The first name you type during setup stays on your phone only.</li>
 <li><strong>Your schedule data.</strong> Courses, deadlines, study sessions, quizzes and quiz scores that the app creates for you or that you edit. Stored in our database (Supabase), accessible only to your account.</li>
 <li><strong>Uploaded material.</strong> Syllabus PDFs, photos, pasted text and lecture-slide photos you choose to upload. They are sent to our server only to be read; the files themselves are not saved. What is saved is the structured result (course name, dates, quiz questions).</li>
+<li><strong>Canvas connection (optional).</strong> If you connect Canvas, the address of your school's Canvas and the access token you paste are kept only on your phone (the token in the iOS Keychain). The app uses them to ask your school's Canvas directly for your class names, codes, current grades and the syllabus pages and files you can already open. That request never passes through our servers, and your grades stay on your phone. Only a syllabus file or page you choose to add is sent to us, the same way as any other upload. Disconnecting Canvas, or deleting your account, removes the token from your phone; you can also delete the token in Canvas under Account &gt; Settings.</li>
 <li><strong>Usage counts.</strong> A per-day count of syllabus reads and quiz requests, to limit abuse.</li>
 </ul>
 <p>We do not collect location, contacts, advertising identifiers or analytics, and we do not track you across apps or websites.</p>
 <h2>How uploaded material is processed</h2>
-<p>When you upload a syllabus or slides, the content is sent through our Supabase Edge Function to Anthropic's Claude API, which reads it and returns dates or quiz questions. Anthropic processes this content to provide the response; under Anthropic's commercial API terms it is not used to train its models. The app asks for your permission before the first upload, and you can withdraw it under Courses &gt; AI file reading. Please do not upload documents containing sensitive personal information.</p>
+<p>When you upload a syllabus or slides, the content is sent through our Supabase Edge Function to Anthropic's Claude API, which reads it and returns dates or quiz questions. Anthropic processes this content to provide the response; under Anthropic's commercial API terms it is not used to train its models. The app asks for your permission before the first upload, and you can withdraw it under Profile tab &gt; Settings &gt; "AI reads my uploads". Please do not upload documents containing sensitive personal information.</p>
 <h2>Camera and photos</h2>
 <p>The camera and photo library are used only when you tap to photograph or choose a syllabus or slides. Nothing is accessed in the background.</p>
 <h2>Sharing</h2>
-<p>We share data only with our processors: Supabase (database and hosting) and Anthropic (reading your uploads). We do not sell your data.</p>
+<p>We share data only with our processors: Supabase (database and hosting), Anthropic (reading your uploads) and, for Syllabus Pro, Apple and RevenueCat (subscription status, linked to your random user ID). If you connect Canvas, the app talks to your school's Canvas on your behalf. We do not sell your data.</p>
 <h2>Retention and deletion</h2>
-<p>Data stays until you delete it. In the app, Courses &gt; "Delete all my data" removes your courses, deadlines, plans and quizzes, and "Delete my account" permanently deletes your account and everything linked to it. You can also email us to request deletion.</p>
+<p>Data stays until you delete it. In the app, open Profile tab &gt; Settings: "Erase my planner" removes your courses, deadlines, plans and quizzes, and "Delete my account" permanently deletes your account and everything linked to it. You can also email us to request deletion.</p>
 <h2>Children</h2>
 <p>Syllabus is not directed at children under 13.</p>
 <h2>Changes</h2>
